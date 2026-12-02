@@ -1,0 +1,17 @@
+info:
+  name: View Exam Schedules
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:5000/api/students/exam-schedules
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo1LCJyb2xlX2lkIjo1LCJpYXQiOjE3ODYyNTMxNjgsImV4cCI6MTc4NjMzOTU2OH0.YmP_i2vo33LeANUAAcC40gRKnenGcJuDmM6CjWBzJHw
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

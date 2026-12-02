@@ -1,0 +1,8 @@
+
+[
+ {"no":1,"text":"Explain the client-server architecture and the role of HTTP in web applications.","marks":8,"clos":["CLO1"],"bloom":"C2"},
+ {"no":2,"text":"Describe the difference between static and dynamic web pages with suitable examples.","marks":8,"clos":["CLO1"],"bloom":"C2"},
+ {"no":3,"text":"Design an HTML and CSS registration form with client-side validation using JavaScript.","marks":12,"clos":["CLO2"],"bloom":"C6"},
+ {"no":4,"text":"Develop a responsive web page layout using CSS flexbox or grid for a product catalogue.","marks":10,"clos":["CLO2"],"bloom":"C6"},
+ {"no":5,"text":"Apply server-side scripting to connect a web form to a database and evaluate the security risks of the solution.","marks":12,"clos":["CLO3"],"bloom":"C3"}
+]

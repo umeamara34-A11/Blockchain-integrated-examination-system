@@ -1,0 +1,13 @@
+routes\examRoutes.js:19:router.post(
+routes\paperRoutes.js:22:router.post(
+routes\resultRoutes.js:17:router.post(
+routes\userRoutes.js:14:router.post("/register", registerUser);
+routes\userRoutes.js:17:router.post("/login", loginUser);
+server.js:21:app.use(cors());
+server.js:24:app.use(express.json());
+server.js:27:app.use(express.urlencoded({ extended: true }));
+server.js:44:app.use("/api/users", userRoutes);
+server.js:50:app.use("/api/papers", paperRoutes);
+server.js:56:app.use("/api/exams", examRoutes);
+server.js:62:app.use("/api/students", studentRoutes);
+server.js:68:app.use("/api/results", resultRoutes);

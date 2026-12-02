@@ -1,0 +1,13 @@
+{
+  "ledger": {
+    "tx_id": 14,
+    "block_number": 14,
+    "tx_hash": "1d317cb4b2774b299642d5f6b3d373dae1a69213548a81d164007bcbeb890f13"
+  },
+  "audit": {
+    "log_id": 274,
+    "log_hash": "a3f19fbb0e62f7a9fd00e307bc030d400c20550bd29ddcff128473bdc4f1e159"
+  },
+  "saved_at": "2026-12-02T04:12:44.541Z",
+  "mac": "201118d97d77bac78a2ed331cf12e1d511fc2367b5b3282413405091caa46a0e"
+}

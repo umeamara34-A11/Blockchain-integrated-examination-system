@@ -1,0 +1,20 @@
+Field	Type	Null	Key	Default	Extra
+mapping_id	int	NO	PRI	NULL	auto_increment
+clo_id	int	NO	MUL	NULL	
+plo_id	int	NO	MUL	NULL	
+created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+role_id	role_name	description
+1	Admin	Manages users and system settings
+2	Faculty	Creates and submits examination papers
+3	HOD	Reviews and approves examination papers
+4	Exam Cell	Manages exam schedules and arrangements
+5	Student	Views examination schedules and results
+6	Invigilator	Marks exam attendance using QR codes
+COUNT(*)
+5
+course_code	course_name
+ITC101	Introduction to Information Technology
+ITC201	Database Systems
+ITC301	Web Engineering
+ITC401	Information Security
+ITC499	Final Year Project

@@ -1,0 +1,32 @@
+.card{
+    background:#fff;
+    border:1px solid #E5E7EB;
+    border-radius:10px;
+    padding:18px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.card-icon{
+    width:50px;
+    height:50px;
+    background:#EEF5FB;
+    color:#1E4F8A;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.card p{
+    font-size:14px;
+    color:#6B7280;
+}
+
+.card h2{
+    margin-top:4px;
+    font-size:26px;
+    color:#243447;
+}

@@ -1,0 +1,145 @@
+===ROUTES FOLDER=== 
+examCellRoutes.js
+examRoutes.js
+invigilatorRoutes.js
+ledgerRoutes.js
+paperRoutes.js
+resultRoutes.js
+studentExamRoutes.js
+studentRoutes.js
+userRoutes.js
+validationRoutes.js
+validationRoutes.js.before-pack2.bak
+validationRoutes.js.before-security.bak
+curriculumController.js
+examCellController.js
+examController.js
+examController.js.bak
+invigilatorController.js
+ledgerController.js
+paperController.js
+paperController.js.bak
+paperController.js.before-security.bak
+publicController.js
+resultController.js
+securityController.js
+studentController.js
+studentExamController.js
+userController.js
+validationController.js
+===SERVER USE LINES=== 
+22:app.use(cors());
+25:app.use(express.json());
+28:app.use(express.urlencoded({ extended: true }));
+45:app.use("/api/users", userRoutes);
+51:app.use("/api/papers", paperRoutes);
+57:app.use("/api/exams", examRoutes);
+58:app.use("/api/exams", require("./routes/examCellRoutes"));
+64:app.use("/api/students", studentRoutes);
+65:app.use("/api/students", require("./routes/studentExamRoutes"));
+66:app.use("/api/invigilator", require("./routes/invigilatorRoutes"));
+67:app.use("/api", require("./routes/ledgerRoutes"));
+73:app.use("/api/results", resultRoutes);
+79:app.use("/api", validationRoutes);
+===CONTROLLER TOP=== 
+const db = require("../config/db");
+
+// =====================================================
+// EXAM CELL / ADMIN MODULE
+// Rooms, room allocation, invigilator duty, notifications,
+// fee status, roster and exam monitoring.
+// =====================================================
+
+
+// =====================================================
+// CREATE A ROOM
+// =====================================================
+
+const createRoom = async (req, res) => {
+    try {
+        const { room_name, building, capacity } = req.body || {};
+
+        if (!room_name || !capacity) {
+            return res.status(400).json({
+                message: "Room name and capacity are required"
+            });
+        }
+
+        if (!Number.isInteger(Number(capacity)) || Number(capacity) <= 0) {
+            return res.status(400).json({
+                message: "Capacity must be a positive whole number"
+            });
+        }
+
+        const [result] = await db.query(
+            `INSERT INTO rooms (room_name, building, capacity)
+             VALUES (?, ?, ?)`,
+            [room_name, building || null, Number(capacity)]
+        );
+
+        res.status(201).json({
+            message: "Room created successfully",
+            room_id: result.insertId
+        });
+
+===COLUMNS===
+-- attendance_records
+attendance_id | int | PRI
+registration_id | int | UNI
+schedule_id | int | MUL
+invigilator_id | int | MUL
+status | enum('Present','Absent') | 
+marked_at | timestamp | 
+attendance_hash | char(64) | 
+blockchain_tx_id | int | MUL
+-- invigilator_assignments
+assignment_id | int | PRI
+schedule_id | int | MUL
+invigilator_id | int | MUL
+assigned_by | int | MUL
+created_at | timestamp | 
+-- audit_logs
+log_id | bigint | PRI
+user_id | int | MUL
+user_email | varchar(100) | 
+action | varchar(50) | 
+entity_type | varchar(50) | MUL
+entity_id | int | 
+details | text | 
+ip_address | varchar(45) | 
+previous_log_hash | char(64) | 
+log_hash | char(64) | 
+created_at | timestamp | MUL
+-- verification_logs
+verification_id | int | PRI
+document_type | enum('Paper','Marksheet','Certificate','Unknown') | 
+reference_code | varchar(64) | 
+uploaded_document_hash | char(64) | 
+result | enum('Authentic','Tampered','Not Found') | 
+requester_ip | varchar(45) | 
+verified_at | timestamp | 
+-- exam_schedules
+schedule_id | int | PRI
+paper_id | int | MUL
+exam_date | date | 
+start_time | time | 
+end_time | time | 
+room | varchar(100) | 
+room_id | int | MUL
+created_by | int | MUL
+created_at | timestamp | 
+-- users
+user_id | int | PRI
+role_id | int | MUL
+department_id | int | MUL
+program_id | int | MUL
+registration_no | varchar(30) | UNI
+full_name | varchar(100) | 
+email | varchar(100) | UNI
+password | varchar(255) | 
+phone | varchar(20) | 
+two_fa_enabled | tinyint(1) | 
+two_fa_secret | varchar(255) | 
+status | enum('Active','Inactive') | 
+last_login | timestamp | 
+created_at | timestamp | 

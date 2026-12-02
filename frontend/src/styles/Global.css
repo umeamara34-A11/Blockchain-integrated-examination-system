@@ -1,0 +1,122 @@
+/* =====================================================
+   GLOBAL STYLES
+   Blockchain Integrated Examination & Paper Vetting System
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter','Segoe UI',sans-serif;
+    background:#F5F7FA;
+    color:#1F2937;
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    border:none;
+    outline:none;
+}
+
+input,
+select,
+textarea{
+    font-family:inherit;
+    outline:none;
+}
+
+ul{
+    list-style:none;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ================= COLORS ================= */
+
+:root{
+
+--primary:#0F4C81;
+--primary-hover:#0B3A63;
+
+--background:#F5F7FA;
+
+--white:#FFFFFF;
+
+--heading:#111827;
+
+--text:#4B5563;
+
+--border:#E5E7EB;
+
+--success:#16A34A;
+
+--warning:#D97706;
+
+--danger:#DC2626;
+
+}
+
+/* ================= BUTTON ================= */
+
+.primary-btn{
+
+background:var(--primary);
+
+color:white;
+
+padding:12px 24px;
+
+border-radius:8px;
+
+font-size:14px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+background:var(--primary-hover);
+
+}
+
+/* ================= CARD ================= */
+
+.card{
+
+background:white;
+
+border:1px solid var(--border);
+
+border-radius:12px;
+
+box-shadow:0 2px 8px rgba(15,23,42,.05);
+
+}

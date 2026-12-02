@@ -1,0 +1,27 @@
+info:
+  name: Create Exam Schedule
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:5000/api/exams/schedule
+  body:
+    type: json
+    data: |-
+      {
+        "paper_id": 2,
+        "exam_date": "2026-09-15",
+        "start_time": "09:00:00",
+        "end_time": "12:00:00",
+        "room": "Lab-1"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJyb2xlX2lkIjo0LCJpYXQiOjE3ODYyNTI5NzIsImV4cCI6MTc4NjMzOTM3Mn0.yXtoLSjPD3FnG9KTqUrhMUP4c_8PHih0zrsKul8wyx8
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

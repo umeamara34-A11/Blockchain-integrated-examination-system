@@ -1,0 +1,68 @@
+Tables_in_blockchain_exam_system
+attendance_records
+audit_logs
+blockchain_transactions
+certificates
+clo_plo_mapping
+clos
+course_assignments
+courses
+departments
+enrollments
+exam_registrations
+exam_schedules
+faculty_exam_papers
+grading_scheme
+invigilator_assignments
+marksheets
+notifications
+paper_question_clos
+paper_questions
+paper_review_history
+plos
+programs
+roles
+rooms
+semesters
+student_fee_status
+student_gpa
+student_results
+user_keys
+users
+v_paper_clo_plo_alignment
+v_questions_without_clo
+v_student_transcript
+verification_logs
+Field	Type	Null	Key	Default	Extra
+course_id	int	NO	PRI	NULL	auto_increment
+program_id	int	NO	MUL	NULL	
+course_code	varchar(20)	NO	UNI	NULL	
+course_name	varchar(150)	NO		NULL	
+credit_hours	int	NO		NULL	
+created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+Field	Type	Null	Key	Default	Extra
+clo_id	int	NO	PRI	NULL	auto_increment
+course_id	int	NO	MUL	NULL	
+clo_code	varchar(20)	NO		NULL	
+clo_description	varchar(500)	NO		NULL	
+taxonomy_level	varchar(20)	YES		NULL	
+taxonomy_keywords	varchar(500)	YES		NULL	
+created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+Field	Type	Null	Key	Default	Extra
+plo_id	int	NO	PRI	NULL	auto_increment
+program_id	int	NO	MUL	NULL	
+plo_code	varchar(20)	NO		NULL	
+plo_description	varchar(500)	NO		NULL	
+created_at	timestamp	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+plo_id	program_id	plo_code	plo_description	created_at
+1	1	PLO1	Apply knowledge of computing and information technology to solve technical problems	2026-11-05 22:42:31
+2	1	PLO2	Analyze and design solutions to information technology problems	2026-11-05 22:42:31
+3	1	PLO3	Communicate technical solutions effectively using appropriate tools	2026-11-05 22:42:31
+program_id	department_id	program_name	created_at
+1	1	Bachelor of Information Technology	2026-11-05 22:42:31
+2	2	Bachelor of Computer Science	2026-11-05 22:42:31
+3	3	Bachelor of Software Engineering	2026-11-05 22:42:31
+department_id	department_name	created_at
+1	Information Technology	2026-11-05 22:42:31
+2	Computer Science	2026-11-05 22:42:31
+3	Software Engineering	2026-11-05 22:42:31

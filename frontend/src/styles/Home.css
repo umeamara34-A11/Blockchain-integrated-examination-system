@@ -1,0 +1,31 @@
+.home{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#F4F6F8;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero h1{
+    font-size:34px;
+    color:#243447;
+}
+
+.hero p{
+    margin:15px 0;
+    color:#6B7280;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    background:#1E4F8A;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+}

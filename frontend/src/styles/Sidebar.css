@@ -1,0 +1,82 @@
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    background:#223A5E;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    border-right:1px solid #1B3251;
+}
+
+.logo{
+    padding:24px 20px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo h2{
+    margin:0;
+    font-size:24px;
+    font-weight:700;
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing:.5px;
+}
+
+.logo span{
+    display:block;
+    margin-top:4px;
+    font-size:13px;
+    color:#D6E0EC;
+}
+
+.sidebar nav{
+    flex:1;
+    padding:16px 0;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 20px;
+    margin:4px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    color:#E8EEF5;
+    font-size:15px;
+    transition:.2s;
+}
+
+.menu svg{
+    font-size:17px;
+}
+
+.menu:hover{
+    background:rgba(255,255,255,.10);
+}
+
+.menu.active{
+    background:#FFFFFF;
+    color:#223A5E;
+    font-weight:600;
+}
+
+.logout-btn{
+    margin:18px;
+    height:44px;
+    border:none;
+    border-radius:8px;
+    background:#FFFFFF;
+    color:#223A5E;
+    font-size:14px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.logout-btn:hover{
+    background:#EEF3F8;
+}

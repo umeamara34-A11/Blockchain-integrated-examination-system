@@ -1,0 +1,141 @@
+.env
+.gitignore
+config
+controllers
+docs
+middleware
+models
+node
+node_modules
+out.txt
+package-lock.json
+package.json
+routes
+scripts
+server.js
+server.js.bak
+server.js.before-examstudent.bak
+server.js.before-pack5.bak
+services
+uploads
+utils
+===TOP OF EXAMCELL=== 
+const express = require("express");
+
+const {
+    createRoom,
+    getRooms,
+    assignRoom,
+    assignInvigilator,
+    getInvigilators,
+    removeInvigilator,
+    getRoster,
+    getOverview,
+    notifyAboutSchedule,
+    setFeeStatus
+} = require("../controllers/examCellController");
+
+const authenticateUser = require("../middleware/authMiddleware");
+const allowRoles = require("../middleware/roleMiddleware");
+
+const router = express.Router();
+
+// These routes are added to /api/exams
+// Roles: 1 = Admin, 4 = Exam Cell
+
+// Rooms
+router.post("/rooms", authenticateUser, allowRoles(1, 4), createRoom);
+router.get("/rooms", authenticateUser, allowRoles(1, 4), getRooms);
+
+// Room allocation for one exam
+router.patch("/schedules/:schedule_id/room", authenticateUser, allowRoles(1, 4), assignRoom);
+
+// Invigilator duty for one exam
+router.post("/schedules/:schedule_id/invigilators", authenticateUser, allowRoles(1, 4), assignInvigilator);
+router.get("/schedules/:schedule_id/invigilators", authenticateUser, allowRoles(1, 4), getInvigilators);
+router.delete("/schedules/:schedule_id/invigilators/:invigilator_id", authenticateUser, allowRoles(1, 4), removeInvigilator);
+
+// Students registered for one exam
+router.get("/schedules/:schedule_id/roster", authenticateUser, allowRoles(1, 4), getRoster);
+
+// Send notifications about one exam
+router.post("/schedules/:schedule_id/notify", authenticateUser, allowRoles(1, 4), notifyAboutSchedule);
+
+// Monitor all exams
+router.get("/overview", authenticateUser, allowRoles(1, 4), getOverview);
+
+// Fee status (simulated payment flag)
+router.put("/fees", authenticateUser, allowRoles(1, 4), setFeeStatus);
+
+module.exports = router;
+===ROUTES=== 
+routes\examCellRoutes.js:25:router.post("/rooms", authenticateUser, allowRoles(1, 4), createRoom);
+routes\examCellRoutes.js:26:router.get("/rooms", authenticateUser, allowRoles(1, 4), getRooms);
+routes\examCellRoutes.js:29:router.patch("/schedules/:schedule_id/room", authenticateUser, allowRoles(1, 4), assignRoom);
+routes\examCellRoutes.js:32:router.post("/schedules/:schedule_id/invigilators", authenticateUser, allowRoles(1, 4), assignInvigilator);
+routes\examCellRoutes.js:33:router.get("/schedules/:schedule_id/invigilators", authenticateUser, allowRoles(1, 4), getInvigilators);
+routes\examCellRoutes.js:34:router.delete("/schedules/:schedule_id/invigilators/:invigilator_id", authenticateUser, allowRoles(1, 4), removeInvigilator);
+routes\examCellRoutes.js:37:router.get("/schedules/:schedule_id/roster", authenticateUser, allowRoles(1, 4), getRoster);
+routes\examCellRoutes.js:40:router.post("/schedules/:schedule_id/notify", authenticateUser, allowRoles(1, 4), notifyAboutSchedule);
+routes\examCellRoutes.js:43:router.get("/overview", authenticateUser, allowRoles(1, 4), getOverview);
+routes\examCellRoutes.js:46:router.put("/fees", authenticateUser, allowRoles(1, 4), setFeeStatus);
+routes\studentExamRoutes.js:24:router.get("/available-courses", authenticateUser, allowRoles(5), getAvailableCourses);
+routes\studentExamRoutes.js:25:router.post("/enroll", authenticateUser, allowRoles(5), enrollInCourse);
+routes\studentExamRoutes.js:26:router.get("/enrollments", authenticateUser, allowRoles(5), getMyEnrollments);
+routes\studentExamRoutes.js:27:router.patch("/enrollments/:enrollment_id/drop", authenticateUser, allowRoles(5), dropEnrollment);
+routes\studentExamRoutes.js:30:router.get("/my-exams", authenticateUser, allowRoles(5), getMyExams);
+routes\studentExamRoutes.js:33:router.post("/exam-registrations", authenticateUser, allowRoles(5), registerForExam);
+routes\studentExamRoutes.js:34:router.get("/exam-registrations", authenticateUser, allowRoles(5), getMyRegistrations);
+routes\studentExamRoutes.js:35:router.patch("/exam-registrations/:registration_id/cancel", authenticateUser, allowRoles(5), cancelRegistration);
+routes\studentExamRoutes.js:36:router.get("/roll-slip/:registration_id", authenticateUser, allowRoles(5), getRollSlip);
+routes\paperRoutes.js:22:router.post(
+routes\paperRoutes.js:35:router.get(
+routes\paperRoutes.js:47:router.get(
+routes\paperRoutes.js:59:router.get(
+routes\paperRoutes.js:71:router.patch(
+routes\validationRoutes.js:12:router.get("/notifications", authenticateUser, getMyNotifications);
+routes\validationRoutes.js:13:router.patch("/notifications/:id/read", authenticateUser, markRead);
+routes\validationRoutes.js:14:router.get("/papers/:paper_id/report", authenticateUser, allowRoles(2, 3), getAlignmentReport);
+routes\validationRoutes.js:17:router.get("/curriculum/courses", authenticateUser, allowRoles(1, 2, 3, 4), listCourses);
+routes\validationRoutes.js:18:router.get("/curriculum/courses/:id", authenticateUser, allowRoles(1, 2, 3, 4), getCourse);
+routes\validationRoutes.js:19:router.get("/curriculum/plos", authenticateUser, allowRoles(1, 2, 3, 4), listPlos);
+routes\validationRoutes.js:22:router.get("/papers/:paper_id/verify", authenticateUser, allowRoles(1, 2, 3, 4), verifyPaper);
+routes\validationRoutes.js:25:router.get("/papers/:paper_id/download", authenticateUser, allowRoles(1, 2, 3, 4), downloadPaper);
+routes\validationRoutes.js:28:router.post("/public/verify", publicVerifyRoute);
+===TABLES=== 
+Tables_in_blockchain_exam_system
+attendance_records
+audit_logs
+blockchain_transactions
+certificates
+clo_plo_mapping
+clos
+course_assignments
+courses
+departments
+enrollments
+exam_registrations
+exam_schedules
+faculty_exam_papers
+grading_scheme
+invigilator_assignments
+marksheets
+notifications
+paper_question_clos
+paper_questions
+paper_review_history
+plos
+programs
+roles
+rooms
+semesters
+student_fee_status
+student_gpa
+student_results
+user_keys
+users
+v_paper_clo_plo_alignment
+v_questions_without_clo
+v_student_transcript
+verification_logs
+===SQL USED IN CODE=== 

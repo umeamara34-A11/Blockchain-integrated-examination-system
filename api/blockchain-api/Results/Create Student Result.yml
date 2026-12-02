@@ -1,0 +1,25 @@
+info:
+  name: Create Student Result
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5000/api/results/
+  body:
+    type: json
+    data: |-
+      {
+          "student_id": 5,
+          "paper_id": 2,
+          "obtained_marks": 42
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo0LCJyb2xlX2lkIjo0LCJpYXQiOjE3ODYyNTI5NzIsImV4cCI6MTc4NjMzOTM3Mn0.yXtoLSjPD3FnG9KTqUrhMUP4c_8PHih0zrsKul8wyx8
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

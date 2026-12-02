@@ -1,0 +1,83 @@
+== user_keys
+key_id | int | NO | PRI |  | auto_increment
+user_id | int | NO | MUL |  | 
+public_key | text | NO |  |  | 
+private_key_encrypted | text | YES |  |  | 
+key_fingerprint | char(64) | NO |  |  | 
+is_active | tinyint(1) | NO |  | 1 | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+revoked_at | timestamp | YES |  |  | 
+
+== blockchain_transactions
+tx_id | int | NO | PRI |  | auto_increment
+tx_hash | varchar(100) | YES | UNI |  | 
+document_type | enum('Paper','Attendance','Result','Marksheet','Certificate') | NO | MUL |  | 
+reference_id | int | YES |  |  | 
+document_hash | char(64) | NO | MUL |  | 
+block_number | bigint | YES |  |  | 
+network | varchar(50) | YES |  |  | 
+contract_address | varchar(100) | YES |  |  | 
+status | enum('Pending','Confirmed','Failed') | NO |  | Pending | 
+submitted_by | int | YES | MUL |  | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+confirmed_at | timestamp | YES |  |  | 
+
+== faculty_exam_papers
+paper_id | int | NO | PRI |  | auto_increment
+faculty_id | int | NO | MUL |  | 
+course_id | int | YES | MUL |  | 
+semester_id | int | YES | MUL |  | 
+course_code | varchar(20) | NO |  |  | 
+course_name | varchar(150) | NO |  |  | 
+exam_type | varchar(50) | NO |  |  | 
+total_marks | int | NO |  |  | 
+file_path | varchar(255) | YES |  |  | 
+mongo_doc_id | varchar(50) | YES |  |  | 
+paper_hash | char(64) | YES |  |  | 
+faculty_signature | text | YES |  |  | 
+hod_signature | text | YES |  |  | 
+hod_id | int | YES | MUL |  | 
+encryption_iv | varchar(64) | YES |  |  | 
+blockchain_tx_id | int | YES | MUL |  | 
+status | enum('Draft','Pending','Approved','Rejected','Scheduled','Conducted','Published') | YES | MUL | Pending | 
+submitted_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+approved_at | timestamp | YES |  |  | 
+
+== paper_review_history
+review_id | int | NO | PRI |  | auto_increment
+paper_id | int | NO | MUL |  | 
+reviewer_id | int | NO | MUL |  | 
+decision | enum('Approved','Rejected') | NO |  |  | 
+review_comment | text | YES |  |  | 
+signature | text | YES |  |  | 
+reviewed_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+
+== audit_logs
+log_id | bigint | NO | PRI |  | auto_increment
+user_id | int | YES | MUL |  | 
+user_email | varchar(100) | YES |  |  | 
+action | varchar(50) | NO |  |  | 
+entity_type | varchar(50) | YES | MUL |  | 
+entity_id | int | YES |  |  | 
+details | text | YES |  |  | 
+ip_address | varchar(45) | YES |  |  | 
+previous_log_hash | char(64) | YES |  |  | 
+log_hash | char(64) | YES |  |  | 
+created_at | timestamp | YES | MUL | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+
+== users
+user_id | int | NO | PRI |  | auto_increment
+role_id | int | NO | MUL |  | 
+department_id | int | YES | MUL |  | 
+program_id | int | YES | MUL |  | 
+registration_no | varchar(30) | YES | UNI |  | 
+full_name | varchar(100) | NO |  |  | 
+email | varchar(100) | NO | UNI |  | 
+password | varchar(255) | NO |  |  | 
+phone | varchar(20) | YES |  |  | 
+two_fa_enabled | tinyint(1) | NO |  | 0 | 
+two_fa_secret | varchar(255) | YES |  |  | 
+status | enum('Active','Inactive') | YES |  | Active | 
+last_login | timestamp | YES |  |  | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP | DEFAULT_GENERATED
+

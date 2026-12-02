@@ -1,0 +1,48 @@
+.upload-card{
+    max-width:700px;
+    background:#fff;
+    padding:28px;
+    border:1px solid #DCE3EA;
+    border-radius:8px;
+}
+
+.upload-card h2{
+    font-size:24px;
+    color:#234A7D;
+    margin-bottom:22px;
+}
+
+.upload-card form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.upload-card input,
+.upload-card select{
+    height:46px;
+    border:1px solid #DCE3EA;
+    border-radius:6px;
+    padding:0 12px;
+    font-size:14px;
+    font-family:inherit;
+}
+
+.upload-card input[type="file"]{
+    height:auto;
+    padding:10px;
+}
+
+.upload-card button{
+    width:180px;
+    height:44px;
+    border:none;
+    background:#234A7D;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.upload-card button:hover{
+    background:#1B3D69;
+}

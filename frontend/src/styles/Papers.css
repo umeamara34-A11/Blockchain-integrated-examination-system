@@ -1,0 +1,106 @@
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.page-header h2{
+    font-size:28px;
+    color:#243447;
+}
+
+.page-header p{
+    font-size:14px;
+    color:#6B7280;
+}
+
+.upload-btn{
+    border:none;
+    background:#1E4F8A;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:8px;
+    display:flex;
+    gap:8px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.toolbar{
+    margin-bottom:20px;
+}
+
+.search{
+    width:300px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#fff;
+    border:1px solid #E5E7EB;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+.search input{
+    border:none;
+    outline:none;
+    width:100%;
+    font-size:14px;
+}
+
+.table-box{
+    background:#fff;
+    border:1px solid #E5E7EB;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#F8FAFC;
+    padding:14px;
+    text-align:left;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    border-top:1px solid #EEF2F7;
+    font-size:14px;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+}
+
+.actions button{
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:6px;
+    background:#EEF5FB;
+    color:#1E4F8A;
+    cursor:pointer;
+}
+
+.approved{
+    background:#DCFCE7;
+    color:#166534;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.pending{
+    background:#FEF3C7;
+    color:#B45309;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}

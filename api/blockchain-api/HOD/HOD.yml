@@ -1,0 +1,24 @@
+info:
+  name: HOD
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: http://localhost:5000/api/papers/review/2
+  body:
+    type: json
+    data: |-
+      {
+        "status": "Approved",
+        "review_comment": "Examination paper reviewed and approved."
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJyb2xlX2lkIjozLCJpYXQiOjE3ODYyNTI3OTAsImV4cCI6MTc4NjMzOTE5MH0.s_bf39Mx0jZEoAMd-qZGzi0OrVjl5EhH9f9GfKt0boc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

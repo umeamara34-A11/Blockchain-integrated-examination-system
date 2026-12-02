@@ -1,0 +1,43 @@
+info:
+  name: Submit Examination Paper
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:5000/api/papers/submit
+  body:
+    type: multipart-form
+    data:
+      - name: course_id
+        type: text
+        value: "3"
+      - name: semester_id
+        type: text
+        value: "2"
+      - name: exam_type
+        type: text
+        value: Final
+      - name: total_marks
+        type: text
+        value: "25"
+      - name: paper
+        type: file
+        value:
+          - C:\Users\Administrator\Downloads\air admit card.pdf
+        contentType: application/pdf
+      - name: course_code
+        type: text
+        value: ITC301
+      - name: course_name
+        type: text
+        value: Web Engineering
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoyLCJyb2xlX2lkIjoyLCJpYXQiOjE3ODYzNTk4MzIsImV4cCI6MTc4NjQ0NjIzMn0.1fDp47kC9kBavaHuBqDdQgyz73L1G9HnIkHYn4UJO7Q
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

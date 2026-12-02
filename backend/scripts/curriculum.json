@@ -1,0 +1,2909 @@
+{
+ "plos": [
+  {
+   "plo_no": 1,
+   "title": "Academic Education",
+   "description": "To prepare graduates as computing professionals"
+  },
+  {
+   "plo_no": 2,
+   "title": "Knowledge for Solving Computing Problems",
+   "description": "Apply knowledge of computing fundamentals, knowledge of a computing specialization, and mathematics, science, and domain knowledge appropriate for the computing specialization to the abstraction and conceptualization of computing models from defined problems and requirements"
+  },
+  {
+   "plo_no": 3,
+   "title": "Problem Analysis",
+   "description": "Identify, formulate, research literature, and solve complex computing problems reaching substantiated conclusions using fundamental principles of mathematics, computing sciences, and relevant domain disciplines"
+  },
+  {
+   "plo_no": 4,
+   "title": "Design/Development of Solutions",
+   "description": "Design and evaluate solutions for complex computing problems, and design and evaluate systems, components, or processes that meet specified needs with appropriate consideration for public health and safety, cultural, societal, and environmental considerations"
+  },
+  {
+   "plo_no": 5,
+   "title": "Modern Tool Usage",
+   "description": "Create, select, adapt and apply appropriate techniques, resources, and modern computing tools to complex computing activities, with an understanding of the limitations"
+  },
+  {
+   "plo_no": 6,
+   "title": "Individual and Teamwork",
+   "description": "Function effectively as an individual and as a member or leader in diverse teams and in multi-disciplinary settings"
+  },
+  {
+   "plo_no": 7,
+   "title": "Communication",
+   "description": "Communicate effectively with the computing community and with society at large about complex computing activities by being able to comprehend and write effective reports, design documentation, make effective presentations, and give and understand clear instructions"
+  },
+  {
+   "plo_no": 8,
+   "title": "Computing Professionalism and Society",
+   "description": "Understand and assess societal, health, safety, legal, and cultural issues within local and global contexts, and the consequential responsibilities relevant to professional computing practice"
+  },
+  {
+   "plo_no": 9,
+   "title": "Ethics",
+   "description": "Understand and commit to professional ethics, responsibilities, and norms of professional computing practice"
+  },
+  {
+   "plo_no": 10,
+   "title": "Life-long Learning",
+   "description": "Recognize the need, and have the ability, to engage in independent learning for continual development as a computing professional"
+  }
+ ],
+ "courses": [
+  {
+   "course_code": "ITPF-126",
+   "course_name": "Programming Fundamentals",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate basic programming concepts for problem analysis.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate conditional and repetitive structures for program development.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Implement concepts of modular design, file handling, and pointers to solve real world problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPF-126-L",
+   "course_name": "Programming Fundamentals (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ Principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "CSIT-101",
+   "course_name": "Application of Information & Communication Technology",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Define various types and components of computer by recalling fundamental computing concepts essential for practical application in the course.",
+     "domain": "Cognitive",
+     "taxonomy": 1,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Explain various software categories to demonstrate students’ comprehension of software diversity and its pivotal role within the domain of information and communication technologies.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Demonstrate foundational principles pertaining to computer networks, database management, and computer security to develop practical insights into information technology utilization.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "CSIT-101-L",
+   "course_name": "Application of Information & Communication Technology (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ Principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities,",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "SSIS-102",
+   "course_name": "Islamic Studies",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain basic concepts of Islam, their importance and impact on society in the light of guidance provided by Quran and Sunnah",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the challenges of modern science and contemporary world",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Relate Islamic Ethics and code of personal practice in social life",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "NSAP-103",
+   "course_name": "Applied Physics",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Apply acquired knowledge to solve series and parallel resistor networks by using KVL and KCL",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Describe the basic operation and working of semiconductor devices to express its main ideas",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply acquired knowledge to solve circuits which consists of semiconductor devices",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "NSAP-103-L",
+   "course_name": "Applied Physics (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ESFE-104",
+   "course_name": "Functional English",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Classification of different parts of a sentence (Parts of speech, Phrase, Clause) to understand the basic knowledge about sentence structure",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Change the voice and narration of the sentences to learn language flexibility and communicate effectively.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Use English vocabulary and skills in writing paragraphs, essays, letters and applications",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Participate in dialogue and volunteer to tell a story to be confidant and effective speaker.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "SSPS-105",
+   "course_name": "Pakistan Studies",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Discuss Pakistan’s historical perspective; ideological basis; environmental outlook; political and constitutional developments; contemporary and future Pakistan.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the guiding principle driven out from study of Pakistan’s history; ideology; environment; politics; constitutional developments; social and economic challenges in fulfilment of Pakistan’s Vision 2025 with special reference to the role of Pakistani youth.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze the impact based social activism to enable students play their respective role in development of prosperous Pakistan alongside their personal growth.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPM-116",
+   "course_name": "Math 1",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand the concepts of sets, binary operations, and number theory a line, curves, functions, and be able to draw the graphs.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Evaluate the limits, continuity, differentiation",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Evaluate the limits, continuity, differentiation, and Integration.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ESEW-108",
+   "course_name": "Expository Writing",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Illustrate basic concepts , types, principles and benefits of effective communication to discuss its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply different techniques to compose a memos, emails, and to make a precis or summary of given passage",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain different steps and strategies for effective presentation",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Participate in class presentations and volunteer to share knowledge in the class individually or as a group member to be confident and effective participant for delivery of an oral message.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITOO-127",
+   "course_name": "Object Oriented Programming",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain basic concepts of object- oriented paradigm for solving programming problems",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Identify the objects and their relationships for applying object-oriented concepts.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Develop object-oriented solutions for building small systems",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITOO-127-L",
+   "course_name": "Object Oriented Programming (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "QRDS-106",
+   "course_name": "Discrete Structures",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Outline the elements of propositional logic to interpret its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Solve problems by applying the concepts of sets, functions, relations and counting principles.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Make Use of acquired knowledge of graphs and trees to discover their relationships using practical examples.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITSE-128",
+   "course_name": "Software Engineering",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the understanding of the software engineering concepts, principles, and process flow of the SDLC to organize, compare, translate, and interpret the software development ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the acquired software development methodologies knowledge to new situations by applying facts, techniques and rules in a different way.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Demonstrate the different aspects of project management to produce secure quality software.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "QRCA-107",
+   "course_name": "Calculus & Analytical Geometry",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Apply the concepts of Graphs of Functions, limits and continuity to solve problems",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the acquired knowledge of derivation, maxima, and minima to solve real world problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Solve the problems related to integration, and conic section",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "SSIC-109",
+   "course_name": "Ideology and Constitution of Pakistan",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate enhanced knowledge of the basis of the ideology of Pakistan with special reference to the contributions of the founding fathers of Pakistan.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate fundamental knowledge about the Constitution of Pakistan 1973 and its evolution with special reference to state structure.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain about the guiding principles on rights and responsibilities of Pakistani citizens as enshrined in the Constitution of Pakistan 1973.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPM-117",
+   "course_name": "Math 2",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand the concepts of System Linear Equations and operation of matrices",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Solve the Homogeneous and nonhomogeneous Systems of Equations",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Understand the concepts of vectors and fields.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDA-229",
+   "course_name": "Data Structures",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain well known linear data structures to solve computing problems",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply well known algorithms: searching and sorting algorithms to new situations based on the requirements",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain strategies for efficient storage of data with non-linear data structures and analysis of the respective algorithms to develop small systems",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDA-229-L",
+   "course_name": "Data Structures (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITLA-218",
+   "course_name": "Linear Algebra",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the understanding of matrix representation to solve systems of linear equations.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the basic knowledge of vector spaces, eigenvalue, and eigenvectors for problem-solving.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply various direct and iterative methods to solve a system of linear equations.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "SSIP-211",
+   "course_name": "Introduction To Psychology",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain key components of Psychology to state its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Explain acquired psychological concepts and describe how they relate to academic and personal life.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Demonstrate psychological concepts and techniques to solve practical problems of society.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "AHPP-210",
+   "course_name": "Professional Practices",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain various terms in Computer and General Ethics.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      9
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Identify ethical issues that arise in software design, development practices, and software deployment.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply the IEEE / ACM code of ethics on various situations.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDL-230",
+   "course_name": "Digtal Logic Design",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Apply the concepts of number systems, binary codes, and Boolean algebra to interrelate with a basic understanding of Boolean function, logic diagram, and truth table",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Analyze the given Boolean function using Boolean algebraic and K-map simplification methods for different logic implementation requirements",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Design Combinational and Clocked- sequential logic circuits for the given functional specification.",
+     "domain": "Cognitive",
+     "taxonomy": 5,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Design solutions to practical problems using the knowledge acquired in the course (PBL)",
+     "domain": "Cognitive",
+     "taxonomy": 5,
+     "plos": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDL-230-L",
+   "course_name": "Digtal Logic Design (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCN-231",
+   "course_name": "Computer Networks",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the basic network components and data representation in networks to state its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Make use of Data Link layer services, devices, techniques, and protocols within a network to solve related problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Identify features, services, and protocols of Network and Transmission layers by applying acquired knowledge.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCN-231-L",
+   "course_name": "Computer Networks (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCN-212",
+   "course_name": "Understanding of Holy Quran-I",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the meanings of selected Qur'anic vocabulary, basic Arabic grammar, and sentence structures studied in the course to develop foundational understanding of Qur'anic Arabic.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply Arabic grammar rules, verb forms, pronouns, particles, and sentence patterns to translate and interpret Qur'anic verses covered in the course.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze Qur'anic verses by integrating vocabulary, grammar, and translation skills to derive accurate meanings and demonstrate comprehension of the selected Surahs.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDB-232",
+   "course_name": "Database Systems",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain fundamental database concepts, core principles and significance to state its main idea",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Construct logical conceptual and physical data schema using data models to organize and structure data , ensure data integrity and facilitate effective data management",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Make use of relational and logical database design concepts to identify anamolies in database by performing normalization techniques",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDB-232-L",
+   "course_name": "Database Systems (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITOS-233",
+   "course_name": "Operating Systems",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the characteristics and services of different structures of operating systems to state its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate basic structures, functions, and algorithms of OS to perform comparative analysis of algorithms.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Examine algorithms of system resource management to select appropriate algorithms for resource management.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITOS-233-L",
+   "course_name": "Operating Systems (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITSR-278",
+   "course_name": "Software Requirement Engineering",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the understanding of the requirement engineering process to organize, compare, translate, and interpret the software requirements.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the acquired requirements engineering knowledge using templates and modelling techniques to document requirements.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Illustrate the techniques and tools required for requirements validation, negotiations, prioritization, and management to organise the requirements engineering process.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITSR-278-L",
+   "course_name": "Software Requirement Engineering (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITMV-219",
+   "course_name": "Multivariable Calculus",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the basic theory of calculus of functions in several real variables to state its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply the knowledge of differentiation to solve the practical problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Make use of multiple integrals, line integrals, and surface integrals knowledge to solve real-world problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCN-213",
+   "course_name": "Understanding of Holy Quran-Ii",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the meanings of selected Qur'anic vocabulary, basic Arabic grammar, and sentence structures studied in the course to develop foundational understanding of Qur'anic Arabic.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply Arabic grammar rules, verb forms, pronouns, particles, and sentence patterns to translate and interpret Qur'anic verses covered in the course.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze Qur'anic verses by integrating vocabulary, grammar, and translation skills to derive accurate meanings and demonstrate comprehension of the selected Surahs.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "MSEP-214",
+   "course_name": "Entrepreneurship",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Define the core concepts of entrepreneurship and entrepreneurial processes to state their main idea.",
+     "domain": "Cognitive",
+     "taxonomy": 1,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Explain the impact of a sustainable engineering solution in societal and environmental context.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      8
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply concepts of entrepreneurship and entrepreneurial processes to design an appropriate business plan and select suitable business model.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "SSCE-215",
+   "course_name": "Civics and Community Engagement",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Define key civic and governance concepts to demonstrate understanding of rights and engagement in a democratic society.",
+     "domain": "Cognitive",
+     "taxonomy": 1,
+     "plos": [
+      10
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Explain civic institutions, community characteristics, and inclusive participation to highlight community engagement in social harmony.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      8
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply civic concepts to real-world situations to promote equal rights, address social issues, and engage with the community.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITSN-334",
+   "course_name": "System & Network Administration",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain core concepts of system and network administration, including foundational principles, workstations, servers, operating systems, and lifecycle management.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply service deployment, virtualization, cloud and on-premise infrastructure, networking, disaster recovery and risk management concepts to ensure reliable, scalable, and secure operations.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain administration of enterprise services, including email, storage, backup, web services, operational best practices, and professional pathways and certifications in system and network administration.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITSN-334-L",
+   "course_name": "System & Network Administration (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDM-335",
+   "course_name": "Database Administration & Management",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand the fundamental principles and operations of database systems, to work effectively with data storage, retrieval, and manipulation.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply relational database concepts to design and implement database schemas, stored procedures, and views for effective data management and retrieval",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze complex database scenarios to develop and evaluate advanced strategies for optimal database performance and integrity",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDM-335-L",
+   "course_name": "Database Administration & Management (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITAA-336",
+   "course_name": "Analysis of Algorithm",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the 'best,' 'average,' and 'worst' case behavior of an algorithm to design and analyze its efficiency.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply informal and formal methods to analyze time and space complexity of data structures and algorithms.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply problem-solving strategies to address real-world problems effectively.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITIS-337",
+   "course_name": "Information Security",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain security components, protocols and standards to achieve security services.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Identify appropriate techniques to tackle and solve problems in the discipline of information security.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply various security and risk management tools for achieving information security and privacy.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITIS-337-L",
+   "course_name": "Information Security (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDK-379",
+   "course_name": "Digital Marketing",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Outline the basic concepts of digital marketing",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Choose the appropriate type of digital marketing for promoting business",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze digital marketing data for business insights",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITES-380",
+   "course_name": "Enterprise Systems",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Define the fundamental concepts of prevalent enterprise systems in information technology to show their functionalities and applications within organizational contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 1,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Explain the challenges linked with the implementation of IT enterprise systems and their consequential impacts on organizational operations and strategies to outline the complexities inherent in adopting such systems.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Develop a leading Enterprise System package (Oracle/SAP) to build business operations and decision making mechanisms.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITTB-320",
+   "course_name": "Technical & Business Writing",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain basic concepts, purpose and structural contents of report and proposal in the context of Professional and Academic Communication.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply different techniques and principles to prepare a report, business proposals, letters or paraphrase the given passage",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain key concepts, structure and commonly used term related to FYP in the context of academic and research and project documentation.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Participate in presentations and volunteer to share your knowledge in the class.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITII-338",
+   "course_name": "It Infrastructure",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the fundamental concepts of IT infrastructure by stating its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Identify the appropriate building blocks for IT infrastructure by applying its various techniques.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Explain the major aspects of IT infrastructure deployment by comparing its major strategies.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITII-338-L",
+   "course_name": "It Infrastructure (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITAI-339",
+   "course_name": "Artificial Intelligence",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain fundamental concepts of Artificial Intelligence to interpret its main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply artificial intelligence techniques to solve real-world problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze artificial intelligence techniques to apply them efficiently in various situations.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITAI-339-L",
+   "course_name": "Artificial Intelligence (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITWT-340",
+   "course_name": "Web Technologies",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand fundamental concepts of Web engineering to comprehend the essential principles foundational to web development and design.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Develop front end web applications using Html, CSS and JavaScript to structure content, incorporate styling, and integrate interactivity into web pages.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply server side programming languages and integrate database functionality for generating dynamic web applications.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITWT-341-L",
+   "course_name": "Web Technologies (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPS-321",
+   "course_name": "Probability & Statistics",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain fundamental concepts of probability and statistics along with graphical representation to state their main ideas.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply probability formulas and distributions to solve real-world problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply basic statistical techniques to engineering data for solving various problems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITMA-381",
+   "course_name": "Mobile Application Development",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand the key concepts of Android application development for generating creative and efficient mobile applications.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Construct mobile applications layout to optimize user interaction.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Create mobile applications for comprehensive systems using latest trends and practices to address complex user needs.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITMA-381-L",
+   "course_name": "Mobile Application Development (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPM-482",
+   "course_name": "Software Project Management",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain fundamental concepts of project management knowledge areas and process groups to state their main idea.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the ability to compare software project management process areas and knowledge areas",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply acquired knowledge of software project management knowledge areas and process groups to develop various software project management plans on small scale project.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPM-482-L",
+   "course_name": "Software Project Management (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITFP-498",
+   "course_name": "Final Year Project",
+   "credit_hours": 6,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate a deep understanding of computing principles, pedagogical theories, and instructional design methods for addressing problems related to computing domain",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the ability to apply knowledge of computing, mathematics, and related fields in solving real-world computing problems to propose the FYP- idea by identifying all its aspects and challenges",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze the research literature to write project proposal and work breakdown structure according to the scientific writing standards.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Follow the instructions of the supervisor to devise a design or method and expected solution to get the results",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 5,
+     "description": "Present technical information through written reports, oral presentations, and visual aids (e.g., diagrams, software interfaces) to communicate complex technical content to a non-technical audience",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 6,
+     "description": "Demonstrate the societal worth of the proposed solution to show how their project directly addresses a specific societal issue",
+     "domain": "Affective",
+     "taxonomy": 3,
+     "plos": [
+      8
+     ]
+    },
+    {
+     "clo_no": 7,
+     "description": "Display a professional commitment to ethical practice on a daily basis to share ideas and updates with in a team setting",
+     "domain": "Affective",
+     "taxonomy": 5,
+     "plos": [
+      6
+     ]
+    },
+    {
+     "clo_no": 8,
+     "description": "Recognize the importance of being answerable for the progress and quality of their contributions to the project",
+     "domain": "Affective",
+     "taxonomy": 5,
+     "plos": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPC-441",
+   "course_name": "Parallel & Distributed Computing",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Learn about the different parallel architecture, profiling and parallelization of code",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Analytical modeling and performance of parallel programs",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze complex problems with shared memory programming with OpenMP",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITPC-441-L",
+   "course_name": "Parallel & Distributed Computing (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCO-442",
+   "course_name": "Computer Organization & Assembly Language",
+   "credit_hours": 1,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the major components of a computer, basics of computer organization and the interconnection between computer modules.",
+     "domain": "Cognitive",
+     "taxonomy": 1,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the functions and internal working of Central Processing unit and Assembly Language.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Analyze the memory hierarchy, I/O modules, instruction set architecture (x86- 64), addressing modes, formats and Assembly language techniques.",
+     "domain": "Cognitive",
+     "taxonomy": 4,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCO-442-L",
+   "course_name": "Computer Organization & Assembly Language (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITVS-483",
+   "course_name": "Virtual System and Services",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate cloning, and snapshotting of virtual environments using VMware, to configure and manage virtual machines by stating facts and figures.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply complex issues related to resource allocation and optimization in virtual environments by examining facts and techniques.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Utilize virtualization techniques to deploy, manage, and protect applications within a virtual environment by applying acquired knowledge.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITVS-483-L",
+   "course_name": "Virtual System and Services (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory activities, demonstrating a positive attitude and willingness to participate.",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITIO-484",
+   "course_name": "Internet of Things",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the fundamental concepts of IoT, highlighting its core principles, applications, and the interconnectedness of devices and systems",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the ability to design and implement IoT systems by applying key concepts and methodologies learned in the course",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Develop a comprehensive understanding of key concepts of IoT to real-world scenarios, focusing on the integration and",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITFP-499",
+   "course_name": "Final Year Project",
+   "credit_hours": 6,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Apply the computing knowledge to use appropriate techniques, resources, and modern engineering tools with an understanding of their limitations to complete FYP",
+     "domain": "Psychomotor",
+     "taxonomy": 4,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Construct and document the architecture and design of the project to integrate various system components, technologies, and to ensure alignment with both functional and non-functional requirements",
+     "domain": "Psychomotor",
+     "taxonomy": 5,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Write functional code of the project to create working modules of the project",
+     "domain": "Psychomotor",
+     "taxonomy": 5,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Evaluate the quality and significance of the results, comparing them to initial goals, literature benchmarks, or expectations, and deciding whether the project outcomes are successful or require improvement",
+     "domain": "Cognitive",
+     "taxonomy": 5,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 5,
+     "description": "Formulate a formal final report and present the project in professional and effective way",
+     "domain": "Affective",
+     "taxonomy": 4,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 6,
+     "description": "Organize and integrate different viewpoints during the defense, presenting a balanced perspective",
+     "domain": "Affective",
+     "taxonomy": 4,
+     "plos": [
+      7
+     ]
+    },
+    {
+     "clo_no": 7,
+     "description": "Consistently apply ethical principles across the project lifecycle, from ideation to deployment, ensuring transparency in reporting project limitations and potential biases",
+     "domain": "Affective",
+     "taxonomy": 5,
+     "plos": [
+      9
+     ]
+    },
+    {
+     "clo_no": 8,
+     "description": "Explain how the individual and collaborative work of students contributed to the overall project goals and how their contributions fit into the larger system",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    },
+    {
+     "clo_no": 9,
+     "description": "Evaluate the outcomes of the project, assessing the effectiveness of different approaches and making recommendations for improvement based on evidence",
+     "domain": "Cognitive",
+     "taxonomy": 5,
+     "plos": [
+      10
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCS-443",
+   "course_name": "Cyber Security",
+   "credit_hours": 2,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Explain the foundational concepts and principles of cybersecurity to enable students to recognize and respond to evolving cyber threats effectively.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Demonstrate the effectiveness of cybersecurity risk management to make informed decisions and mitigate cyber risks in diverse organizational contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      1
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Develop a comprehensive understanding of key cybersecurity technologies and best practices enabling individuals to assess and implement robust security measures effectively, safeguarding digital assets and systems.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITCS-443-L",
+   "course_name": "Cyber Security (Lab)",
+   "credit_hours": 1,
+   "is_lab": true,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate the task by interpreting, summarizing, and explaining key concepts/ principles / relationships within the domain, enabling them to apply acquired knowledge effectively in diverse contexts.",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Practice theoretical concepts for conducting the experiments / projects of varying complexities to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      4
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Practice underlying theoretical concepts through modern tool usage to achieve desired outcomes.",
+     "domain": "Psychomotor",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    },
+    {
+     "clo_no": 4,
+     "description": "Contribute actively and responsibly individually or in teams during laboratory",
+     "domain": "Affective",
+     "taxonomy": 2,
+     "plos": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITDO-485",
+   "course_name": "Fundamentals of Devops",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Demonstrate proficiency in using version control systems for collaborative software development",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Apply infrastructure as code principles to automate infrastructure provisioning and management",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Identify best practices for monitoring, logging, and performance optimization",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "course_code": "ITFL-477",
+   "course_name": "Foreign Language",
+   "credit_hours": 3,
+   "is_lab": false,
+   "clos": [
+    {
+     "clo_no": 1,
+     "description": "Understand familiar, everyday expressions and very simple sentences, which relate to the satisfying of concrete needs",
+     "domain": "Cognitive",
+     "taxonomy": 2,
+     "plos": [
+      2
+     ]
+    },
+    {
+     "clo_no": 2,
+     "description": "Utilize words of everyday use to introduce him/herself and others as well as ask others about themselves.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    },
+    {
+     "clo_no": 3,
+     "description": "Apply different sentences to communicate about where they live, who they know and what they own, and what they need etc.",
+     "domain": "Cognitive",
+     "taxonomy": 3,
+     "plos": [
+      3
+     ]
+    }
+   ]
+  }
+ ]
+}

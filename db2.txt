@@ -1,0 +1,127 @@
+== exam_schedules
+schedule_id | int | NO | PRI | 
+paper_id | int | NO | MUL | 
+exam_date | date | NO |  | 
+start_time | time | NO |  | 
+end_time | time | NO |  | 
+room | varchar(100) | NO |  | 
+room_id | int | YES | MUL | 
+created_by | int | NO | MUL | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== rooms
+room_id | int | NO | PRI | 
+room_name | varchar(100) | NO | UNI | 
+building | varchar(100) | YES |  | 
+capacity | int | NO |  | 
+status | enum('Available','Unavailable') | YES |  | Available
+
+== enrollments
+enrollment_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+course_id | int | NO | MUL | 
+semester_id | int | NO | MUL | 
+status | enum('Enrolled','Dropped','Completed') | YES |  | Enrolled
+enrolled_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== exam_registrations
+registration_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+schedule_id | int | NO | MUL | 
+roll_number | varchar(30) | NO | UNI | 
+qr_token | varchar(255) | NO | UNI | 
+slip_path | varchar(255) | YES |  | 
+status | enum('Registered','Cancelled') | YES |  | Registered
+registered_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== student_fee_status
+fee_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+semester_id | int | NO | MUL | 
+status | enum('Paid','Unpaid','Waived') | NO |  | Unpaid
+updated_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== invigilator_assignments
+assignment_id | int | NO | PRI | 
+schedule_id | int | NO | MUL | 
+invigilator_id | int | NO | MUL | 
+assigned_by | int | YES | MUL | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== attendance_records
+attendance_id | int | NO | PRI | 
+registration_id | int | NO | UNI | 
+schedule_id | int | NO | MUL | 
+invigilator_id | int | NO | MUL | 
+status | enum('Present','Absent') | NO |  | Present
+marked_at | timestamp | YES |  | CURRENT_TIMESTAMP
+attendance_hash | char(64) | YES |  | 
+blockchain_tx_id | int | YES | MUL | 
+
+== student_results
+result_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+course_id | int | NO | MUL | 
+semester_id | int | NO | MUL | 
+marks_obtained | decimal(6,2) | NO |  | 
+total_marks | decimal(6,2) | NO |  | 
+grade | varchar(3) | YES |  | 
+grade_points | decimal(3,2) | YES |  | 
+status | enum('Draft','Submitted','Approved','Published') | NO |  | Draft
+entered_by | int | YES | MUL | 
+approved_by | int | YES | MUL | 
+approval_signature | text | YES |  | 
+result_hash | char(64) | YES |  | 
+blockchain_tx_id | int | YES | MUL | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP
+updated_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== grading_scheme
+grade_id | int | NO | PRI | 
+grade_letter | varchar(3) | NO | UNI | 
+min_percentage | decimal(5,2) | NO |  | 
+max_percentage | decimal(5,2) | NO |  | 
+grade_points | decimal(3,2) | NO |  | 
+
+== student_gpa
+gpa_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+semester_id | int | NO | MUL | 
+semester_credit_hours | int | NO |  | 0
+gpa | decimal(4,2) | NO |  | 
+cgpa | decimal(4,2) | NO |  | 
+calculated_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== marksheets
+marksheet_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+semester_id | int | NO | MUL | 
+verification_code | varchar(64) | NO | UNI | 
+file_path | varchar(255) | YES |  | 
+document_hash | char(64) | YES |  | 
+blockchain_tx_id | int | YES | MUL | 
+issued_by | int | YES | MUL | 
+issued_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== certificates
+certificate_id | int | NO | PRI | 
+student_id | int | NO | MUL | 
+program_id | int | NO | MUL | 
+certificate_no | varchar(50) | NO | UNI | 
+verification_code | varchar(64) | NO | UNI | 
+file_path | varchar(255) | YES |  | 
+document_hash | char(64) | YES |  | 
+blockchain_tx_id | int | YES | MUL | 
+status | enum('Valid','Revoked') | YES |  | Valid
+issue_date | date | NO |  | 
+created_at | timestamp | YES |  | CURRENT_TIMESTAMP
+
+== verification_logs
+verification_id | int | NO | PRI | 
+document_type | enum('Paper','Marksheet','Certificate','Unknown') | NO |  | Unknown
+reference_code | varchar(64) | YES |  | 
+uploaded_document_hash | char(64) | YES |  | 
+result | enum('Authentic','Tampered','Not Found') | NO |  | 
+requester_ip | varchar(45) | YES |  | 
+verified_at | timestamp | YES |  | CURRENT_TIMESTAMP
+

@@ -1,0 +1,22 @@
+info:
+  name: Student Login
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:5000/api/users/login
+  body:
+    type: json
+    data: |-
+      {
+        "email": "student@test.com",
+        "password": "Student@123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

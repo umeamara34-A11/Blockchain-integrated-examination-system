@@ -1,0 +1,59 @@
+.why-us{
+    padding:80px 8%;
+    background:#FFFFFF;
+}
+
+.why-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+    margin-top:40px;
+}
+
+.why-card{
+    display:flex;
+    gap:18px;
+    background:#F8FAFC;
+    border:1px solid #E5E7EB;
+    border-radius:10px;
+    padding:24px;
+    transition:.2s;
+}
+
+.why-card:hover{
+    border-color:#223A5E;
+}
+
+.why-icon{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#223A5E;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    flex-shrink:0;
+}
+
+.why-card h3{
+    margin:0 0 8px;
+    color:#223A5E;
+    font-size:18px;
+}
+
+.why-card p{
+    margin:0;
+    color:#6B7280;
+    font-size:14px;
+    line-height:1.6;
+}
+
+@media(max-width:768px){
+
+.why-grid{
+    grid-template-columns:1fr;
+}
+
+}

@@ -1,0 +1,183 @@
+@@FILE middleware/authMiddleware.js
+const jwt = require("jsonwebtoken");
+const db = require("../config/db");
+
+// Checks the token AND checks the database on every request, so a user who was
+// deactivated, logged out, or changed their password loses the old token at once.
+const authenticateUser = async (req, res, next) => {
+    try {
+        const authHeader = req.headers.authorization;
+
+        if (!authHeader) {
+            return res.status(401).json({
+                message: "Access denied. Please login first."
+            });
+        }
+
+        const parts = authHeader.split(" ");
+
+        if (parts.length !== 2 || parts[0] !== "Bearer") {
+            return res.status(401).json({
+                message: "Invalid authorization format."
+            });
+        }
+
+        // Only accept tokens signed with our own algorithm
+        const decoded = jwt.verify(parts[1], process.env.JWT_SECRET, {
+            algorithms: ["HS256"]
+        });
+
+        // Current account state comes from the database, not from the token
+        const [rows] = await db.query(
+            "SELECT user_id, role_id, status, token_version FROM users WHERE user_id = ?",
+            [decoded.user_id]
+        );
+
+        if (rows.length === 0) {
+            return res.status(401).json({
+                message: "Invalid or expired token."
+            });
+        }
+
+        if (rows[0].status !== "Active") {
+            return res.status(403).json({
+                message: "Your account is inactive. Contact the administrator."
+            });
+        }
+
+        // Logout and password changes raise token_version, which cancels older tokens
+        if ((decoded.tv || 0) !== rows[0].token_version) {
+            return res.status(401).json({
+                message: "Session ended. Please log in again."
+            });
+        }
+
+        req.user = {
+            user_id: rows[0].user_id,
+            role_id: rows[0].role_id
+        };
+
+        next();
+
+    } catch (error) {
+        const tokenProblem =
+            error.name === "JsonWebTokenError" ||
+            error.name === "TokenExpiredError" ||
+            error.name === "NotBeforeError";
+
+        if (tokenProblem) {
+            return res.status(401).json({
+                message: "Invalid or expired token."
+            });
+        }
+
+        console.error("Authentication error:", error.message);
+        return res.status(500).json({
+            message: "Could not check your login. Try again."
+        });
+    }
+};
+
+module.exports = authenticateUser;
+@@END
+@@FILE controllers/userController.js
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const db = require("../config/db");
+const { auditLog } = require("../services/securityService");
+const { cleanEmail, passwordProblem } = require("../utils/validators");
+
+// An account is locked for 15 minutes after 5 wrong passwords in a row
+const MAX_FAILED = 5;
+const LOCK_MINUTES = 15;
+
+// Used when the email does not exist, so a missing user takes as long to
+// answer as a wrong password (stops attackers guessing which emails exist).
+const DUMMY_HASH = bcrypt.hashSync("not-a-real-password-1", 10);
+
+// Counts one wrong password, and locks the account when the limit is reached
+async function recordFailure(user, ip) {
+    const count = user.failed_attempts + 1;
+    if (count >= MAX_FAILED) {
+        await db.query(
+            "UPDATE users SET failed_attempts = 0, locked_until = DATE_ADD(NOW(), INTERVAL ? MINUTE) WHERE user_id = ?",
+            [LOCK_MINUTES, user.user_id]
+        );
+        await auditLog(user.user_id, "ACCOUNT_LOCKED", "User", user.user_id,
+            `Locked for ${LOCK_MINUTES} minutes after ${MAX_FAILED} wrong passwords`, ip);
+    } else {
+        await db.query("UPDATE users SET failed_attempts = ? WHERE user_id = ?", [count, user.user_id]);
+    }
+}
+
+// Register a new user (public sign-up is always a student)
+// SIGNUP_MODE in .env:  approval (default) = the admin must activate the account
+//                       open = active at once      off = sign-up disabled
+const registerUser = async (req, res) => {
+    try {
+        const mode = String(process.env.SIGNUP_MODE || "approval").toLowerCase();
+        if (mode === "off") {
+            return res.status(403).json({
+                message: "Self sign-up is disabled. Contact the administrator."
+            });
+        }
+
+        const body = req.body || {};
+        const { password, department_id, program_id } = body;
+        const full_name = typeof body.full_name === "string" ? body.full_name.trim() : "";
+        const email = cleanEmail(body.email);
+
+        // Public sign-up is always a student, whatever the caller sends
+        const role_id = 5;
+        const status = mode === "open" ? "Active" : "Inactive";
+
+        if (!full_name || !body.email || !password) {
+            return res.status(400).json({
+                message: "Full name, email and password are required"
+            });
+        }
+
+        if (full_name.length > 100) {
+            return res.status(400).json({
+                message: "Full name must be 100 characters or fewer"
+            });
+        }
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Please enter a valid email address"
+            });
+        }
+
+        const problem = passwordProblem(password);
+        if (problem) {
+            return res.status(400).json({ message: problem });
+        }
+
+        // Optional ids must be whole numbers
+        for (const value of [department_id, program_id]) {
+            if (value !== undefined && value !== null && value !== "" &&
+                !Number.isInteger(Number(value))) {
+                return res.status(400).json({
+                    message: "Department and program must be valid ids"
+                });
+            }
+        }
+
+        const [existingUser] = await db.query(
+            "SELECT user_id FROM users WHERE email = ?",
+            [email]
+        );
+
+        if (existingUser.length > 0) {
+            return res.status(409).json({
+                message: "Email already registered"
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const [result] = await db.query(
+            `INSERT INTO users
+            (role_id, department_id, program_id, full_name, email, password, status)
+            VALUES (?, ?,

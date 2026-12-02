@@ -1,0 +1,113 @@
+@@FILE utils/department.js
+// Department rule for HODs: a HOD may only work with papers of faculty in their own department.
+const db = require("../config/db");
+
+// true only when the HOD and the faculty member both have a department and it is the same one.
+// A HOD with no department is allowed nothing.
+async function hodSameDepartment(hodId, facultyId) {
+    const [rows] = await db.query(
+        `SELECT h.department_id AS hod_department, f.department_id AS faculty_department
+         FROM users h JOIN users f ON f.user_id = ?
+         WHERE h.user_id = ?`,
+        [facultyId, hodId]
+    );
+    if (rows.length === 0) return false;
+    return rows[0].hod_department !== null &&
+           rows[0].hod_department === rows[0].faculty_department;
+}
+
+module.exports = { hodSameDepartment };
+@@END
+@@EDIT controllers/securityController.js
+@@FIND
+const { verifyPaperIntegrity, readPaperPlain, auditLog } = require("../services/securityService");
+@@REPLACE
+const { verifyPaperIntegrity, readPaperPlain, auditLog } = require("../services/securityService");
+const { hodSameDepartment } = require("../utils/department");
+@@DONE
+hodSameDepartment } = require
+@@END
+@@EDIT controllers/securityController.js
+@@FIND
+    return rows[0];
+@@REPLACE
+    // A HOD may only open papers of their own department
+    if (req.user.role_id === 3 && !(await hodSameDepartment(req.user.user_id, rows[0].faculty_id))) {
+        res.status(403).json({ message: "This paper belongs to another department" });
+        return null;
+    }
+    return rows[0];
+@@DONE
+This paper belongs to another department
+@@END
+@@EDIT controllers/validationController.js
+@@FIND
+const db = require("../config/db");
+@@REPLACE
+const db = require("../config/db");
+const { hodSameDepartment } = require("../utils/department");
+@@DONE
+hodSameDepartment } = require
+@@END
+@@EDIT controllers/validationController.js
+@@FIND
+            return res.status(403).json({ message: "You can only view your own papers" });
+        }
+@@REPLACE
+            return res.status(403).json({ message: "You can only view your own papers" });
+        }
+        if (req.user.role_id === 3 && !(await hodSameDepartment(req.user.user_id, paper.faculty_id))) {
+            return res.status(403).json({ message: "This paper belongs to another department" });
+        }
+@@DONE
+This paper belongs to another department
+@@END
+@@EDIT controllers/paperController.js
+@@FIND
+             AND (
+                 (SELECT department_id FROM users WHERE user_id = ${Number(req.user.user_id)}) IS NULL
+                 OR faculty_id IN (SELECT user_id FROM users WHERE department_id =
+                     (SELECT department_id FROM users WHERE user_id = ${Number(req.user.user_id)}))
+             )
+             ORDER BY submitted_at DESC`
+        );
+@@REPLACE
+             AND faculty_id IN (SELECT user_id FROM users WHERE department_id =
+                     (SELECT department_id FROM users WHERE user_id = ?))
+             ORDER BY submitted_at DESC`,
+            [req.user.user_id]
+        );
+@@DONE
+[req.user.user_id]
+        );
+
+        res.status(200).json({
+            message:
+                "Pending
+@@END
+@@EDIT controllers/paperController.js
+@@FIND
+        if (scope.length > 0 && scope[0].hod_department !== null &&
+            scope[0].hod_department !== scope[0].faculty_department) {
+@@REPLACE
+        if (scope.length > 0 &&
+            (scope[0].hod_department === null ||
+             scope[0].hod_department !== scope[0].faculty_department)) {
+@@DONE
+scope[0].hod_department === null
+@@END
+@@EDIT controllers/adminController.js
+@@FIND
+        // 4. Email must be new
+@@REPLACE
+        // Faculty and HOD must belong to a department (the HOD review rules depend on it)
+        if ([2, 3].includes(Number(role_id)) && !department_id) {
+            return res.status(400).json({
+                message: "Faculty and HOD accounts need a department"
+            });
+        }
+
+        // 4. Email must be new
+@@DONE
+Faculty and HOD accounts need a department
+@@END

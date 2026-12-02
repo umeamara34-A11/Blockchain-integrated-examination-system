@@ -1,0 +1,69 @@
+===PUBLIC CONTROLLER=== 
+// Public verification: no login. Upload a PDF, get Authentic / Tampered / Not Found.
+const multer = require("multer");
+const { sha256 } = require("../utils/crypto");
+const { publicVerify } = require("../services/securityService");
+
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 10 * 1024 * 1024 },
+    fileFilter: (req, file, cb) =>
+        file.mimetype === "application/pdf" ? cb(null, true) : cb(new Error("Only PDF files are allowed"), false),
+});
+
+const handler = async (req, res) => {
+    try {
+        if (!req.file) return res.status(400).json({ message: "Upload a PDF in the field named document" });
+        const out = await publicVerify(sha256(req.file.buffer), req.body && req.body.reference, req.ip);
+        res.json({ success: true, ...out });
+    } catch (e) {
+        console.error("Public verify error:", e.message);
+        res.status(500).json({ message: "Verification failed" });
+    }
+};
+
+// POST /api/public/verify   (form field "document" = the PDF, optional "reference" = paper id)
+const publicVerifyRoute = [
+    (req, res, next) => upload.single("document")(req, res, (err) =>
+        err ? res.status(400).json({ message: err.message }) : next()),
+    handler,
+];
+
+module.exports = { publicVerifyRoute };
+===LEDGER ROUTES=== 
+const express = require("express");
+
+const {
+    getBlocks,
+    verifyLedger,
+    getAuditLogs,
+    exportAuditLogs
+} = require("../controllers/ledgerController");
+
+const authenticateUser = require("../middleware/authMiddleware");
+const allowRoles = require("../middleware/roleMiddleware");
+
+const router = express.Router();
+
+// These routes are added under /api
+// Roles: 1 = Admin, 3 = HOD, 4 = Exam Cell
+
+// Ledger (hash chain)
+router.get("/ledger/blocks", authenticateUser, allowRoles(1, 3, 4), getBlocks);
+router.get("/ledger/verify", authenticateUser, allowRoles(1, 3, 4), verifyLedger);
+
+// Audit trail (Admin only)
+router.get("/audit-logs", authenticateUser, allowRoles(1), getAuditLogs);
+router.get("/audit-logs/export", authenticateUser, allowRoles(1), exportAuditLogs);
+
+module.exports = router;
+===VALIDATION ROUTE LINES=== 
+6:const { verifyPaper, downloadPaper } = require("../controllers/securityController");
+7:const { publicVerifyRoute } = require("../controllers/publicController");
+22:router.get("/papers/:paper_id/verify", authenticateUser, allowRoles(1, 2, 3, 4), verifyPaper);
+27:// public verification, no login: upload a PDF and compare it with the ledger
+28:router.post("/public/verify", publicVerifyRoute);
+===UPLOAD MIDDLEWARE=== 
+authMiddleware.js
+roleMiddleware.js
+uploadMiddleware.js

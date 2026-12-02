@@ -1,0 +1,17 @@
+info:
+  name: View Pending Papers
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:5000/api/papers/pending
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozLCJyb2xlX2lkIjozLCJpYXQiOjE3ODYyNTI3OTAsImV4cCI6MTc4NjMzOTE5MH0.s_bf39Mx0jZEoAMd-qZGzi0OrVjl5EhH9f9GfKt0boc
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
