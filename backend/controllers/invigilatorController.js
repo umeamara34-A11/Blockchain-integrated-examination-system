@@ -439,7 +439,7 @@ const getAttendanceReport = async (req, res) => {
     try {
         const { schedule_id } = req.params;
 
-        if (req.user.role_id === 6 && !(await isAssigned(schedule_id, req.user.user_id))) {
+        if ([2, 6].includes(req.user.role_id) && !(await isAssigned(schedule_id, req.user.user_id))) {
             return res.status(403).json({
                 message: "You are not assigned to this exam"
             });
@@ -538,7 +538,7 @@ const verifyAttendance = async (req, res) => {
 
         const record = rows[0];
 
-        if (req.user.role_id === 6 && !(await isAssigned(record.schedule_id, req.user.user_id))) {
+        if ([2, 6].includes(req.user.role_id) && !(await isAssigned(record.schedule_id, req.user.user_id))) {
             return res.status(403).json({
                 message: "You are not assigned to this exam"
             });

@@ -4,7 +4,8 @@ const {
     getBlocks,
     verifyLedger,
     getAuditLogs,
-    exportAuditLogs
+    exportAuditLogs,
+    auditSummary
 } = require("../controllers/ledgerController");
 
 const authenticateUser = require("../middleware/authMiddleware");
@@ -22,5 +23,6 @@ router.get("/ledger/verify", authenticateUser, allowRoles(1, 3, 4), verifyLedger
 // Audit trail (Admin only)
 router.get("/audit-logs", authenticateUser, allowRoles(1), getAuditLogs);
 router.get("/audit-logs/export", authenticateUser, allowRoles(1), exportAuditLogs);
+router.get("/audit-logs/summary", authenticateUser, allowRoles(1), auditSummary);
 
 module.exports = router;

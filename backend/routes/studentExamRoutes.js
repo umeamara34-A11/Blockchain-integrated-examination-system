@@ -9,7 +9,8 @@ const {
     registerForExam,
     getMyRegistrations,
     cancelRegistration,
-    getRollSlip
+    getRollSlip,
+    getRollSlipPdf
 } = require("../controllers/studentExamController");
 
 const authenticateUser = require("../middleware/authMiddleware");
@@ -34,5 +35,6 @@ router.post("/exam-registrations", authenticateUser, allowRoles(5), registerForE
 router.get("/exam-registrations", authenticateUser, allowRoles(5), getMyRegistrations);
 router.patch("/exam-registrations/:registration_id/cancel", authenticateUser, allowRoles(5), cancelRegistration);
 router.get("/roll-slip/:registration_id", authenticateUser, allowRoles(5), getRollSlip);
+router.get("/roll-slip/:registration_id/pdf", authenticateUser, allowRoles(5), getRollSlipPdf);
 
 module.exports = router;

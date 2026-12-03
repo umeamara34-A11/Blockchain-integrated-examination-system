@@ -1,0 +1,15 @@
+.duty-card{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 22px;cursor:pointer}
+.duty-date{width:62px;text-align:center;border-radius:14px;background:var(--grad-soft);padding:8px 0;color:var(--brand-ink)}
+.duty-date b{display:block;font:700 22px var(--font-display);line-height:1}
+.duty-date span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.meta-row{display:flex;gap:16px;flex-wrap:wrap;color:var(--text-2);font-size:13px;margin-top:4px}
+.meta-row span{display:inline-flex;align-items:center;gap:6px}
+.meter{height:8px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .4s var(--ease)}
+.console-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.scan-input{font-family:var(--font-mono);font-size:13px}
+.scan-video{width:100%;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.scan-result{padding:12px 14px;border-radius:12px;font-size:13.5px}
+.scan-result.ok{background:var(--success-bg);color:var(--success)}
+.scan-result.bad{background:var(--danger-bg);color:var(--danger)}
+@media(max-width:1000px){.console-grid{grid-template-columns:1fr}.duty-card{grid-template-columns:auto 1fr}}

@@ -73,6 +73,7 @@ async function notify(user_id, title, message) {
     await db.query(
         "INSERT INTO notifications (user_id, title, message) VALUES (?, ?, ?)",
         [user_id, title, message]);
+    require("./mailer").mailUsers(db, [{ user_id, title, message }]);   // fire-and-forget email
 }
 
 module.exports = { validateSubmission, saveQuestions, notify };

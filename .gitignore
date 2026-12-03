@@ -19,3 +19,7 @@ npm-debug.log*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Backups and uploads
+backups/
+uploads/

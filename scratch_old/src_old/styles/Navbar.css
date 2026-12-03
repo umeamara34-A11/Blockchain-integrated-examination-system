@@ -78,3 +78,15 @@ nav a:hover{
 .login-btn:hover{
     background:#16304D;
 }
+
+.logo h2{
+    font-size:26px;
+    color:#1E3A5F;
+    letter-spacing:1px;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}

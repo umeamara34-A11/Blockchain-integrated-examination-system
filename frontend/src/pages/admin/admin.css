@@ -1,0 +1,20 @@
+.ucell{display:flex;align-items:center;gap:12px;min-width:0}
+.ucell .avatar{width:36px;height:36px;border-radius:11px;font-size:13px}
+.ucell b{display:block;font-weight:600}.ucell span{font-size:12.5px;color:var(--text-3)}
+.act-row{display:flex;gap:6px;justify-content:flex-end}
+.chain{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:6px 2px 14px}
+.chain-block{flex:none;width:190px;padding:14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border-strong);position:relative}
+.chain-block+.chain-block{margin-left:34px}
+.chain-block+.chain-block::before{content:"";position:absolute;left:-35px;top:50%;width:34px;height:2px;background:var(--grad)}
+.chain-block .no{font:700 18px var(--font-display);color:var(--brand)}
+.chain-block .ty{font-size:12px;color:var(--text-2);margin:2px 0 8px}
+.health{display:flex;align-items:center;gap:18px;padding:22px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+.health .big{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;flex:none}
+.health.ok .big{background:var(--success-bg);color:var(--success)}
+.health.bad .big{background:var(--danger-bg);color:var(--danger)}
+.qlink{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);color:var(--text);font-weight:600;transition:.2s var(--ease)}
+.qlink:hover{border-color:var(--brand);color:var(--brand);transform:translateX(3px)}
+.qlink svg{color:var(--brand);font-size:18px}
+.logline{display:flex;gap:12px;align-items:flex-start;padding:12px 22px;border-bottom:1px solid var(--border)}
+.logline:last-child{border-bottom:0}
+.logline .ic{width:32px;height:32px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;flex:none}

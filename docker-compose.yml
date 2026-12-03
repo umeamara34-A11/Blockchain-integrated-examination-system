@@ -1,0 +1,54 @@
+# Usage: copy backend/.env.example to .env at the repo root, set secrets, then `docker compose up --build`.
+# (Not tested in the authoring environment: Docker was unavailable.)
+services:
+  db:
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:-blockchain_exam_system}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      DB_HOST: db
+      DB_USER: root
+      TRUST_PROXY: 1
+    ports:
+      - "5001:5001"
+    volumes:
+      - uploads:/app/backend/uploads
+      - anchors:/app/backend/anchors
+      - backups:/app/backend/backups
+    # Idempotent DB setup (schema import, migrations), then start the API
+    command: sh -c "node scripts/dbSetup.js && node server.js"
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5001}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+volumes:
+  dbdata:
+  uploads:
+  anchors:
+  backups:

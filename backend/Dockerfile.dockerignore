@@ -1,0 +1,13 @@
+**/node_modules
+**/.env
+backend/uploads
+backend/backups
+backend/test
+frontend
+chaindata
+scratch_old
+snapshot-after-batch6
+*.zip
+*.txt
+*.sql
+!Database/blockchain_exam_system_full.sql

@@ -23,6 +23,9 @@ const validationRoutes = require("./routes/validationRoutes");
 
 const app = express();
 
+// Behind a reverse proxy (nginx, load balancer) set TRUST_PROXY=1 so rate limits see the real client IP
+if (process.env.TRUST_PROXY) app.set("trust proxy", /^\d+$/.test(process.env.TRUST_PROXY) ? Number(process.env.TRUST_PROXY) : process.env.TRUST_PROXY);
+
 // =====================================================
 // SECURITY MIDDLEWARE
 // =====================================================
@@ -37,6 +40,10 @@ const allowedOrigins = (process.env.CORS_ORIGIN || "")
     .filter(Boolean);
 
 if (allowedOrigins.length === 0) {
+    if (process.env.NODE_ENV === "production") {
+        console.error("CORS_ORIGIN must be set in production (comma-separated frontend URLs).");
+        process.exit(1);
+    }
     console.warn("WARNING: CORS_ORIGIN is not set, so any website can call this API.");
 }
 app.use(cors(allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
@@ -67,7 +74,7 @@ app.use("/api/users/register", makeLimiter(
 ));
 
 // Public verification portal (no login needed): 30 per minute
-app.use("/api/public/verify", makeLimiter(
+app.use(["/api/public/verify", "/api/public/marksheet"], makeLimiter(
     60 * 1000, 30, "Too many verification requests. Try again in a minute."
 ));
 
@@ -75,14 +82,7 @@ app.use("/api/public/verify", makeLimiter(
 app.use(express.json({ limit: "100kb" }));
 app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 
-// One line per request in the console: method, path, status, time
-app.use((req, res, next) => {
-    const started = Date.now();
-    res.on("finish", () => {
-        console.log(`${req.method} ${req.path} ${res.statusCode} ${Date.now() - started}ms`);
-    });
-    next();
-});
+app.use(require("./middleware/requestLogger"));
 
 // =====================================================
 // TEST AND HEALTH ROUTES
@@ -95,6 +95,21 @@ app.get("/", (req, res) => {
     });
 });
 
+const APP_VERSION = require("./package.json").version;
+const healthHandler = async (req, res) => {
+    try {
+        await db.query("SELECT 1");
+        res.json({
+            status: "ok", database: "connected", version: APP_VERSION,
+            uptime_seconds: Math.round(process.uptime()),
+            ledger: String(process.env.CHAIN_ENABLED || "").toLowerCase() === "true" ? "blockchain" : "database"
+        });
+    } catch (error) {
+        res.status(503).json({ status: "error", database: "unreachable", version: APP_VERSION });
+    }
+};
+app.get("/api/health", healthHandler);
+app.get("/api/ready", healthHandler);
 app.get("/health", async (req, res) => {
     try {
         await db.query("SELECT 1");
@@ -115,6 +130,7 @@ app.use("/api/users", userRoutes);
 // =====================================================
 
 app.use("/api/papers", paperRoutes);
+app.use("/api/lookup", require("./routes/lookupRoutes"));
 
 // =====================================================
 // EXAM SCHEDULING ROUTES
@@ -137,6 +153,7 @@ app.use("/api/students", require("./routes/studentExamRoutes"));
 app.use("/api/invigilator", require("./routes/invigilatorRoutes"));
 app.use("/api", require("./routes/ledgerRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/curriculum-admin", require("./routes/curriculumAdminRoutes"));
 app.use("/api/assignments", require("./routes/assignmentRoutes"));
 
 // =====================================================
@@ -192,12 +209,14 @@ async function start() {
     process.on("SIGTERM", () => shutdown("SIGTERM"));
 }
 
-process.on("unhandledRejection", (reason) => {
+if (require.main === module) process.on("unhandledRejection", (reason) => {
     console.error("Unhandled promise rejection:", reason);
 });
-process.on("uncaughtException", (error) => {
+if (require.main === module) process.on("uncaughtException", (error) => {
     console.error("Uncaught exception:", error);
     process.exit(1);
 });
 
-start();
+if (require.main === module) start();
+
+module.exports = app;

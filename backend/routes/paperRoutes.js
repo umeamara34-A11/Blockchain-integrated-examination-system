@@ -5,7 +5,9 @@ const {
     getPendingPapers,
     getApprovedPapers,
     reviewPaper,
-    getMyPapers
+    getMyPapers,
+    getReviewHistory,
+    getPaperDetail
 } = require("../controllers/paperController");
 
 const authenticateUser = require("../middleware/authMiddleware");
@@ -78,5 +80,8 @@ router.patch(
     reviewPaper
 );
 
+
+router.get("/history", authenticateUser, allowRoles(3), getReviewHistory);
+router.get("/:paper_id/detail", authenticateUser, allowRoles(1, 2, 3, 4), getPaperDetail);
 
 module.exports = router;

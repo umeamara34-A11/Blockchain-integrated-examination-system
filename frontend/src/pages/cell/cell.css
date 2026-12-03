@@ -1,0 +1,22 @@
+.cell-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cell-quick a{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);color:var(--text);font-weight:600;font-size:13.5px;transition:.15s}
+.cell-quick a:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+.cell-quick .qi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-ink);font-size:18px}
+.cell-list-item{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.cell-list-item:last-child{border-bottom:0}
+.cell-date{width:52px;text-align:center;border-radius:12px;background:var(--brand-soft);color:var(--brand-ink);padding:6px 0;flex:none}
+.cell-date b{display:block;font-size:18px;line-height:1.1}.cell-date span{font-size:11px;text-transform:uppercase;font-weight:600}
+.cell-bar{height:8px;border-radius:99px;background:var(--bg-soft);overflow:hidden;display:flex}
+.cell-bar i{display:block;height:100%}
+.cell-chain{display:flex;gap:0;overflow-x:auto;padding:6px 2px 14px;align-items:stretch}
+.cell-block{flex:none;width:190px;border:1px solid var(--border-strong);background:var(--surface-2);border-radius:14px;padding:12px;font-size:12px;position:relative}
+.cell-block+.cell-block{margin-left:28px}
+.cell-block+.cell-block::before{content:"";position:absolute;left:-29px;top:50%;width:28px;height:2px;background:var(--brand)}
+.cell-block h5{margin:0 0 6px;font-size:13px;color:var(--brand-ink)}
+.cell-block .hash{font-size:11px}
+.cell-pick{max-height:200px;overflow:auto;border:1px solid var(--border);border-radius:12px;margin-top:6px}
+.cell-pick button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:9px 12px;text-align:left;font-size:13px;color:var(--text);background:none;border:0;border-bottom:1px solid var(--border);cursor:pointer}
+.cell-pick button:hover,.cell-pick button.on{background:var(--brand-soft);color:var(--brand-ink)}
+.cell-pick button:last-child{border-bottom:0}
+.cell-result{text-align:center;padding:22px}
+.cell-result .grade{font-family:var(--font-display);font-size:56px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}

@@ -4,7 +4,7 @@ const allowRoles = require("../middleware/roleMiddleware");
 const { getMyNotifications, markRead, getAlignmentReport } = require("../controllers/validationController");
 const { listCourses, getCourse, listPlos } = require("../controllers/curriculumController");
 const { verifyPaper, downloadPaper } = require("../controllers/securityController");
-const { publicVerifyRoute } = require("../controllers/publicController");
+const { publicVerifyRoute, publicMarksheetRoute } = require("../controllers/publicController");
 
 const router = express.Router();
 
@@ -26,5 +26,6 @@ router.get("/papers/:paper_id/download", authenticateUser, allowRoles(2, 3, 4), 
 
 // public verification, no login: upload a PDF and compare it with the ledger
 router.post("/public/verify", publicVerifyRoute);
+router.get("/public/marksheet/:code", publicMarksheetRoute);
 
 module.exports = router;

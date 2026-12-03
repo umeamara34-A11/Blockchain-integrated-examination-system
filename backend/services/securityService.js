@@ -642,7 +642,7 @@ module.exports = {
     verifyPaperIntegrity, verifyChain,
     readPaperPlain, fileMatchesHash, encryptFileInPlace,
     auditLog, publicVerify, questionsHash,
-    recordOnLedger: addChainRecord,
+    recordOnLedger: addChainRecord, getSigningKey,
     // pack 7
     saveAnchor, checkAnchor, checkChainRows, sealHash, keyFingerprint, anyKeyVerifies,
 };

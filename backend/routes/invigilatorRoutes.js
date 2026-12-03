@@ -18,13 +18,13 @@ const router = express.Router();
 // Roles: 6 = Invigilator, 4 = Exam Cell, 1 = Admin
 
 // Invigilator: duties, students, scanning, closing
-router.get("/duties", authenticateUser, allowRoles(6), getMyDuties);
-router.get("/schedules/:schedule_id/students", authenticateUser, allowRoles(6), getExamStudents);
-router.post("/attendance/scan", authenticateUser, allowRoles(6), scanStudent);
-router.post("/schedules/:schedule_id/close", authenticateUser, allowRoles(6), closeExam);
+router.get("/duties", authenticateUser, allowRoles(2, 6), getMyDuties);
+router.get("/schedules/:schedule_id/students", authenticateUser, allowRoles(2, 6), getExamStudents);
+router.post("/attendance/scan", authenticateUser, allowRoles(2, 6), scanStudent);
+router.post("/schedules/:schedule_id/close", authenticateUser, allowRoles(2, 6), closeExam);
 
 // Report and verification: invigilator on duty, Exam Cell, Admin
-router.get("/schedules/:schedule_id/report", authenticateUser, allowRoles(1, 4, 6), getAttendanceReport);
-router.get("/attendance/:attendance_id/verify", authenticateUser, allowRoles(1, 4, 6), verifyAttendance);
+router.get("/schedules/:schedule_id/report", authenticateUser, allowRoles(1, 4, 2, 6), getAttendanceReport);
+router.get("/attendance/:attendance_id/verify", authenticateUser, allowRoles(1, 4, 2, 6), verifyAttendance);
 
 module.exports = router;

@@ -1,0 +1,25 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    background:#F3F5F7;
+    color:#2C3E50;
+    font-size:15px;
+    line-height:1.6;
+}
+
+h1,h2,h3,h4{
+    font-weight:600;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+    font-size:14px;
+}

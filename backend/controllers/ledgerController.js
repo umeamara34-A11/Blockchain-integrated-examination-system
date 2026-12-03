@@ -173,15 +173,43 @@ const getAuditLogs = async (req, res) => {
 // ADMIN: EXPORT THE AUDIT TRAIL AS A CSV FILE
 // =====================================================
 
+// Shared filter: semester_id (uses its start/end dates), from, to (YYYY-MM-DD)
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+async function auditRange(query) {
+    let from = null, to = null;
+    if (query.semester_id) {
+        const [s] = await db.query("SELECT start_date, end_date FROM semesters WHERE semester_id = ?", [Number(query.semester_id)]);
+        if (!s.length) return { error: "Semester not found" };
+        const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        from = iso(new Date(s[0].start_date)); to = iso(new Date(s[0].end_date));
+    }
+    if (query.from) { if (!DATE_RE.test(query.from)) return { error: "from must be YYYY-MM-DD" }; from = query.from; }
+    if (query.to) { if (!DATE_RE.test(query.to)) return { error: "to must be YYYY-MM-DD" }; to = query.to; }
+    const where = [], params = [];
+    if (from) { where.push("created_at >= ?"); params.push(from + " 00:00:00"); }
+    if (to) { where.push("created_at < DATE_ADD(?, INTERVAL 1 DAY)"); params.push(to); }
+    return { clause: where.length ? "WHERE " + where.join(" AND ") : "", params, from, to };
+}
+
 const exportAuditLogs = async (req, res) => {
     try {
+        const range = await auditRange(req.query);
+        if (range.error) return res.status(400).json({ message: range.error });
         const [logs] = await db.query(
             `SELECT log_id, user_id, action, entity_type, entity_id,
                     details, ip_address, created_at
-             FROM audit_logs
+             FROM audit_logs ${range.clause}
              ORDER BY log_id
-             LIMIT 5000`
+             LIMIT 5000`, range.params
         );
+
+        if (req.query.format === "json") {
+            res.set({
+                "Content-Type": "application/json",
+                "Content-Disposition": 'attachment; filename="audit-logs.json"'
+            });
+            return res.send(JSON.stringify({ from: range.from, to: range.to, count: logs.length, logs }, null, 2));
+        }
 
         // Put every value in quotes so commas inside a value do not break the file
         const quote = (value) => {
@@ -212,26 +240,33 @@ const exportAuditLogs = async (req, res) => {
             "Content-Type": "text/csv",
             "Content-Disposition": 'attachment; filename="audit-logs.csv"'
         });
-
-        res.status(200).send(lines.join("\n"));
-
+        res.send(lines.join("\n"));
     } catch (error) {
-        console.error("Export audit logs error:", error.message);
-
-        res.status(500).json({
-            message: "Failed to export audit logs"
-        });
+        console.error("Audit export error:", error.message);
+        res.status(500).json({ message: "Could not export the audit logs" });
     }
 };
 
-
-// =====================================================
-// EXPORT CONTROLLERS
-// =====================================================
+// GET /api/audit-logs/summary?semester_id=&from=&to=  : counts per action
+const auditSummary = async (req, res) => {
+    try {
+        const range = await auditRange(req.query);
+        if (range.error) return res.status(400).json({ message: range.error });
+        const [rows] = await db.query(
+            `SELECT action, COUNT(*) AS count FROM audit_logs ${range.clause}
+             GROUP BY action ORDER BY count DESC, action`, range.params);
+        res.json({ success: true, from: range.from, to: range.to,
+            total: rows.reduce((s, r) => s + r.count, 0), actions: rows });
+    } catch (error) {
+        console.error("Audit summary error:", error.message);
+        res.status(500).json({ message: "Could not build the audit summary" });
+    }
+};
 
 module.exports = {
     getBlocks,
     verifyLedger,
     getAuditLogs,
-    exportAuditLogs
+    exportAuditLogs,
+    auditSummary
 };

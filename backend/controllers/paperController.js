@@ -710,10 +710,78 @@ const reviewPaper = async (req, res) => {
 // EXPORT ALL PAPER CONTROLLERS
 // =====================================================
 
+// =====================================================
+// HOD: PAPERS THIS HOD HAS ALREADY REVIEWED (approval history)
+// =====================================================
+const getReviewHistory = async (req, res) => {
+    try {
+        const [papers] = await db.query(
+            `SELECT p.paper_id, p.course_code, p.course_name, p.exam_type, p.total_marks, p.status,
+                    p.paper_hash, p.submitted_at, f.full_name AS faculty_name,
+                    r.decision, r.review_comment, r.reviewed_at
+             FROM paper_review_history r
+             JOIN faculty_exam_papers p ON p.paper_id = r.paper_id
+             JOIN users f ON f.user_id = p.faculty_id
+             WHERE r.reviewer_id = ?
+             ORDER BY r.reviewed_at DESC`, [req.user.user_id]);
+        res.json({ message: "Review history retrieved successfully", papers });
+    } catch (error) {
+        console.error("Review history error:", error.message);
+        res.status(500).json({ message: "Failed to retrieve review history" });
+    }
+};
+
+// =====================================================
+// ONE PAPER WITH QUESTIONS, CLO MAPPING AND REVIEW HISTORY
+// Faculty (own papers), HOD (own department), Exam Cell, Admin
+// =====================================================
+const getPaperDetail = async (req, res) => {
+    try {
+        const id = Number(req.params.paper_id);
+        if (!Number.isInteger(id)) return res.status(400).json({ message: "Invalid paper id" });
+
+        const [rows] = await db.query(
+            `SELECT p.paper_id, p.faculty_id, p.course_id, p.semester_id, p.course_code, p.course_name, p.exam_type,
+                    p.total_marks, p.status, p.paper_hash, p.submitted_at, p.approved_at,
+                    f.full_name AS faculty_name, f.department_id AS faculty_department
+             FROM faculty_exam_papers p JOIN users f ON f.user_id = p.faculty_id
+             WHERE p.paper_id = ?`, [id]);
+        if (rows.length === 0) return res.status(404).json({ message: "Paper not found" });
+        const paper = rows[0];
+
+        const role = req.user.role_id;
+        if (role === 2 && paper.faculty_id !== req.user.user_id) return res.status(403).json({ message: "This is not your paper" });
+        if (role === 3) {
+            const [me] = await db.query("SELECT department_id FROM users WHERE user_id = ?", [req.user.user_id]);
+            if (!me[0] || me[0].department_id === null || me[0].department_id !== paper.faculty_department)
+                return res.status(403).json({ message: "This paper belongs to another department" });
+        }
+
+        const [questions] = await db.query(
+            `SELECT q.question_id, q.question_no, q.question_text, q.marks, q.taxonomy_level,
+                    GROUP_CONCAT(c.clo_code ORDER BY c.clo_code) AS clos
+             FROM paper_questions q
+             LEFT JOIN paper_question_clos qc ON qc.question_id = q.question_id
+             LEFT JOIN clos c ON c.clo_id = qc.clo_id
+             WHERE q.paper_id = ? GROUP BY q.question_id ORDER BY q.question_no`, [id]);
+        const [reviews] = await db.query(
+            `SELECT r.review_id, r.decision, r.review_comment, r.reviewed_at, u.full_name AS reviewer_name
+             FROM paper_review_history r JOIN users u ON u.user_id = r.reviewer_id
+             WHERE r.paper_id = ? ORDER BY r.reviewed_at`, [id]);
+
+        res.json({ message: "Paper retrieved successfully", paper, questions, reviews });
+    } catch (error) {
+        console.error("Paper detail error:", error.message);
+        res.status(500).json({ message: "Failed to retrieve the paper" });
+    }
+};
+
 module.exports = {
     submitPaper,
     getMyPapers,
     getPendingPapers,
     getApprovedPapers,
-    reviewPaper
+    reviewPaper,
+    getReviewHistory,
+    getPaperDetail
 };

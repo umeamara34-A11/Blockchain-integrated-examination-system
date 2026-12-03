@@ -222,7 +222,7 @@ const assignInvigilator = async (req, res) => {
         const [users] = await db.query(
             `SELECT user_id, full_name
              FROM users
-             WHERE user_id = ? AND role_id = 6 AND status = 'Active'`,
+             WHERE user_id = ? AND role_id IN (2, 6) AND status = 'Active'`,
             [invigilator_id]
         );
 
@@ -556,6 +556,7 @@ const notifyAboutSchedule = async (req, res) => {
                 "INSERT INTO notifications (user_id, title, message) VALUES ?",
                 [rows]
             );
+            require("../services/mailer").mailUsers(db, rows.map(r => ({ user_id: r[0], title: r[1], message: r[2] })));
         }
 
         res.status(200).json({

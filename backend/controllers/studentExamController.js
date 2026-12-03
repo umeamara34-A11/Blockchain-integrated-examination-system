@@ -686,6 +686,30 @@ const getRollSlip = async (req, res) => {
 };
 
 
+// Same slip as a PDF with the QR code drawn from qr_token
+const getRollSlipPdf = async (req, res) => {
+    try {
+        const [slips] = await db.query(
+            `SELECT er.roll_number, er.qr_token, u.full_name, u.registration_no, p.course_code, p.course_name,
+                    p.exam_type, p.total_marks, DATE_FORMAT(es.exam_date, '%Y-%m-%d') AS exam_date,
+                    es.start_time, es.end_time, es.room
+             FROM exam_registrations er
+             JOIN users u ON u.user_id = er.student_id
+             JOIN exam_schedules es ON es.schedule_id = er.schedule_id
+             JOIN faculty_exam_papers p ON p.paper_id = es.paper_id
+             WHERE er.registration_id = ? AND er.student_id = ? AND er.status = 'Registered'`,
+            [req.params.registration_id, req.user.user_id]);
+        if (slips.length === 0) return res.status(404).json({ message: "Roll number slip not found" });
+        const buf = await require("../services/pdfService").rollSlipPdf(slips[0]);
+        res.set({ "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="roll-slip-${slips[0].roll_number}.pdf"` });
+        res.send(buf);
+    } catch (error) {
+        console.error("Roll slip PDF error:", error.message);
+        res.status(500).json({ message: "Failed to generate roll number slip" });
+    }
+};
+
+
 // =====================================================
 // EXPORT CONTROLLERS
 // =====================================================
@@ -699,5 +723,6 @@ module.exports = {
     registerForExam,
     getMyRegistrations,
     cancelRegistration,
-    getRollSlip
+    getRollSlip,
+    getRollSlipPdf
 };

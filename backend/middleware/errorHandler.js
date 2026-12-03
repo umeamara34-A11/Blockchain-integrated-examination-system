@@ -26,7 +26,7 @@ const errorHandler = (err, req, res, next) => {
         return res.status(413).json({ message: "Request body is too large" });
     }
 
-    console.error("Unhandled error:", err.message);
+    console.error("Unhandled error:", process.env.NODE_ENV === "production" ? err.message : (err.stack || err.message));
     res.status(500).json({ message: "Something went wrong on the server" });
 };
 
